@@ -2,6 +2,7 @@ package com.jm.inventory.infrastructure.alerting.persistence;
 
 import java.util.UUID;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 
 /**
  * The JPQL constructor-expression target for {@code StockAlertSpringDataRepository} - field
@@ -11,6 +12,7 @@ import lombok.Getter;
  * this class, decides that means zero.
  */
 @Getter
+@RequiredArgsConstructor
 public class StockAlertProjection {
 
     private final UUID id;
@@ -19,15 +21,4 @@ public class StockAlertProjection {
     private final Integer quantityOnHand;
     private final int reorderPoint;
     private final int reorderQuantity;
-
-    public StockAlertProjection(
-            UUID id, UUID productId, UUID warehouseId, Integer quantityOnHand, int reorderPoint,
-            int reorderQuantity) {
-        this.id = id;
-        this.productId = productId;
-        this.warehouseId = warehouseId;
-        this.quantityOnHand = quantityOnHand;
-        this.reorderPoint = reorderPoint;
-        this.reorderQuantity = reorderQuantity;
-    }
 }
