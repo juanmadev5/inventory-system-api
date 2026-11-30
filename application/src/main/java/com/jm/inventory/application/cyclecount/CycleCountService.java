@@ -27,6 +27,7 @@ import com.jm.inventory.domain.webhooks.WebhookEventType;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,6 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class CycleCountService {
 
     private final CycleCountRepository cycleCountRepository;
@@ -48,23 +50,6 @@ public class CycleCountService {
     private final StockMovementRecordingService stockMovementRecordingService;
     private final AuditLogService auditLogService;
     private final WebhookEventPublisher webhookEventPublisher;
-
-    public CycleCountService(
-            CycleCountRepository cycleCountRepository,
-            StockLevelRepository stockLevelRepository,
-            ProductRepository productRepository,
-            ActiveWarehouseValidator activeWarehouseValidator,
-            StockMovementRecordingService stockMovementRecordingService,
-            AuditLogService auditLogService,
-            WebhookEventPublisher webhookEventPublisher) {
-        this.cycleCountRepository = cycleCountRepository;
-        this.stockLevelRepository = stockLevelRepository;
-        this.productRepository = productRepository;
-        this.activeWarehouseValidator = activeWarehouseValidator;
-        this.stockMovementRecordingService = stockMovementRecordingService;
-        this.webhookEventPublisher = webhookEventPublisher;
-        this.auditLogService = auditLogService;
-    }
 
     public CycleCount create(UUID warehouseId, List<UUID> productIds) {
         activeWarehouseValidator.requireActive(warehouseId, "warehouseId");

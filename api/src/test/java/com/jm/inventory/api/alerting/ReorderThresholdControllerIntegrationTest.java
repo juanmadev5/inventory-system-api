@@ -92,7 +92,7 @@ class ReorderThresholdControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/reorder-thresholds").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(thresholdJson(UUID.randomUUID().toString(), warehouseId, 10, 20)))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("productId")));
     }

@@ -10,20 +10,17 @@ import com.jm.inventory.domain.supplier.SupplierNameAlreadyExistsException;
 import com.jm.inventory.domain.supplier.SupplierNotFoundException;
 import com.jm.inventory.domain.supplier.SupplierRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class SupplierService {
 
     private final SupplierRepository supplierRepository;
     private final AuditLogService auditLogService;
-
-    public SupplierService(SupplierRepository supplierRepository, AuditLogService auditLogService) {
-        this.supplierRepository = supplierRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public Supplier create(String name, String email, String phone) {
         if (supplierRepository.existsByName(name)) {

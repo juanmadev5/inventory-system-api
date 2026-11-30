@@ -26,6 +26,7 @@ import java.util.EnumSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,6 +37,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StockMovementRecordingService {
 
     private static final Set<StockMovementType> TYPES_REQUIRING_ACTIVE_PRODUCT =
@@ -47,21 +49,6 @@ public class StockMovementRecordingService {
     private final ActiveWarehouseValidator activeWarehouseValidator;
     private final ReorderThresholdRepository reorderThresholdRepository;
     private final WebhookEventPublisher webhookEventPublisher;
-
-    public StockMovementRecordingService(
-            StockMovementRepository stockMovementRepository,
-            StockLevelRepository stockLevelRepository,
-            ProductRepository productRepository,
-            ActiveWarehouseValidator activeWarehouseValidator,
-            ReorderThresholdRepository reorderThresholdRepository,
-            WebhookEventPublisher webhookEventPublisher) {
-        this.stockMovementRepository = stockMovementRepository;
-        this.stockLevelRepository = stockLevelRepository;
-        this.productRepository = productRepository;
-        this.activeWarehouseValidator = activeWarehouseValidator;
-        this.reorderThresholdRepository = reorderThresholdRepository;
-        this.webhookEventPublisher = webhookEventPublisher;
-    }
 
     public StockMovement recordSingleMovement(
             UUID productId, UUID warehouseId, StockMovementType type, int quantity, String reference,

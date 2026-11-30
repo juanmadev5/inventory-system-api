@@ -5,16 +5,14 @@ import com.jm.inventory.infrastructure.purchasing.persistence.PurchaseOrderLineS
 import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class PurchaseOrderLineCostRepositoryAdapter implements PurchaseOrderLineCostRepository {
 
     private final PurchaseOrderLineSpringDataRepository springDataRepository;
-
-    public PurchaseOrderLineCostRepositoryAdapter(PurchaseOrderLineSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public Optional<BigDecimal> averageUnitCostForProduct(UUID productId) {

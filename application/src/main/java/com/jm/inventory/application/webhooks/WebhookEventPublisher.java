@@ -6,6 +6,7 @@ import com.jm.inventory.domain.webhooks.WebhookOutboxRepository;
 import com.jm.inventory.domain.webhooks.WebhookOutboxStatus;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
@@ -17,15 +18,11 @@ import tools.jackson.databind.ObjectMapper;
  * {@code WebhookDispatchService}'s job, strictly later and out of band.
  */
 @Service
+@RequiredArgsConstructor
 public class WebhookEventPublisher {
 
     private final WebhookOutboxRepository webhookOutboxRepository;
     private final ObjectMapper objectMapper;
-
-    public WebhookEventPublisher(WebhookOutboxRepository webhookOutboxRepository, ObjectMapper objectMapper) {
-        this.webhookOutboxRepository = webhookOutboxRepository;
-        this.objectMapper = objectMapper;
-    }
 
     public void publish(WebhookEventType eventType, Object data) {
         UUID eventId = UUID.randomUUID();

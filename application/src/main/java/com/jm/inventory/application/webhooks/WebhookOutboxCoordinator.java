@@ -8,6 +8,7 @@ import com.jm.inventory.domain.webhooks.WebhookSubscription;
 import com.jm.inventory.domain.webhooks.WebhookSubscriptionRepository;
 import java.time.Instant;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
  * that must happen with no transaction open.
  */
 @Service
+@RequiredArgsConstructor
 public class WebhookOutboxCoordinator {
 
     private static final long BASE_BACKOFF_SECONDS = 30;
@@ -28,12 +30,6 @@ public class WebhookOutboxCoordinator {
 
     private final WebhookOutboxRepository webhookOutboxRepository;
     private final WebhookSubscriptionRepository webhookSubscriptionRepository;
-
-    public WebhookOutboxCoordinator(
-            WebhookOutboxRepository webhookOutboxRepository, WebhookSubscriptionRepository webhookSubscriptionRepository) {
-        this.webhookOutboxRepository = webhookOutboxRepository;
-        this.webhookSubscriptionRepository = webhookSubscriptionRepository;
-    }
 
     @Transactional(readOnly = true)
     public List<WebhookOutboxEvent> loadDueEvents(int limit) {

@@ -14,28 +14,19 @@ import com.jm.inventory.domain.stock.UnknownProductReferenceException;
 import com.jm.inventory.domain.stock.UnknownWarehouseReferenceException;
 import com.jm.inventory.domain.warehouse.WarehouseRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ReorderThresholdService {
 
     private final ReorderThresholdRepository reorderThresholdRepository;
     private final ProductRepository productRepository;
     private final WarehouseRepository warehouseRepository;
     private final AuditLogService auditLogService;
-
-    public ReorderThresholdService(
-            ReorderThresholdRepository reorderThresholdRepository,
-            ProductRepository productRepository,
-            WarehouseRepository warehouseRepository,
-            AuditLogService auditLogService) {
-        this.reorderThresholdRepository = reorderThresholdRepository;
-        this.productRepository = productRepository;
-        this.warehouseRepository = warehouseRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public ReorderThreshold create(UUID productId, UUID warehouseId, int reorderPoint, int reorderQuantity) {
         if (productRepository.findById(productId).isEmpty()) {

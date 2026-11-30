@@ -7,6 +7,7 @@ import com.jm.inventory.domain.stock.StockLevelFilter;
 import com.jm.inventory.domain.stock.StockLevelNotFoundException;
 import com.jm.inventory.domain.stock.StockLevelRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,13 +17,10 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class StockLevelService {
 
     private final StockLevelRepository stockLevelRepository;
-
-    public StockLevelService(StockLevelRepository stockLevelRepository) {
-        this.stockLevelRepository = stockLevelRepository;
-    }
 
     public StockLevel get(UUID id) {
         return stockLevelRepository.findById(id).orElseThrow(() -> new StockLevelNotFoundException(id));

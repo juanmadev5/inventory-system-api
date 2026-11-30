@@ -7,6 +7,7 @@ import com.jm.inventory.infrastructure.user.persistence.UserJpaEntity;
 import com.jm.inventory.infrastructure.user.persistence.UserSpringDataRepository;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -14,13 +15,10 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class UserRepositoryAdapter implements UserRepository {
 
     private final UserSpringDataRepository springDataRepository;
-
-    public UserRepositoryAdapter(UserSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public User save(User user) {

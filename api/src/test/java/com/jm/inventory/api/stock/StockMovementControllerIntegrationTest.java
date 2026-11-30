@@ -173,7 +173,7 @@ class StockMovementControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/stock-movements").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(movementJson(UUID.randomUUID().toString(), warehouseId, "RECEIPT", 1)))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("productId")));
     }
@@ -200,7 +200,7 @@ class StockMovementControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/stock-movements/transfers").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(requestBody))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("destinationWarehouseId")));
     }
@@ -273,6 +273,7 @@ class StockMovementControllerIntegrationTest {
 
     private String idFromLocation(MvcResult result) {
         String location = result.getResponse().getHeader("Location");
+        assert location != null;
         return location.substring(location.lastIndexOf('/') + 1);
     }
 }

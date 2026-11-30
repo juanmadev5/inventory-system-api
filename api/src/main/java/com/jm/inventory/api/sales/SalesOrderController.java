@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -31,13 +32,10 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/sales-orders")
 @Tag(name = "SalesOrders")
 @RequireStaff
+@RequiredArgsConstructor
 public class SalesOrderController {
 
     private final SalesOrderService salesOrderService;
-
-    public SalesOrderController(SalesOrderService salesOrderService) {
-        this.salesOrderService = salesOrderService;
-    }
 
     @GetMapping
     @Operation(summary = "List sales orders.")

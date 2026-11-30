@@ -80,7 +80,7 @@ class CycleCountControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/cycle-counts").with(authenticatedAsStaff)
                 .contentType("application/json")
                 .content("{\"warehouseId\":\"" + UUID.randomUUID() + "\"}"))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")));
     }
 
@@ -124,7 +124,7 @@ class CycleCountControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/cycle-counts").with(authenticatedAsStaff)
                 .contentType("application/json")
                 .content("{\"warehouseId\":\"" + warehouseId + "\",\"productIds\":[\"" + UUID.randomUUID() + "\"]}"))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")));
     }
 
@@ -303,6 +303,7 @@ class CycleCountControllerIntegrationTest {
 
     private String idFromLocation(MvcResult result) {
         String location = result.getResponse().getHeader("Location");
+        assert location != null;
         return location.substring(location.lastIndexOf('/') + 1);
     }
 

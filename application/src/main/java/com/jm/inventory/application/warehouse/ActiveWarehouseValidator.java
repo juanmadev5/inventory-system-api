@@ -5,6 +5,7 @@ import com.jm.inventory.domain.stock.WarehouseInactiveException;
 import com.jm.inventory.domain.warehouse.Warehouse;
 import com.jm.inventory.domain.warehouse.WarehouseRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 /**
@@ -15,13 +16,10 @@ import org.springframework.stereotype.Component;
  * {@code StockMovementRecordingService} already had.
  */
 @Component
+@RequiredArgsConstructor
 public class ActiveWarehouseValidator {
 
     private final WarehouseRepository warehouseRepository;
-
-    public ActiveWarehouseValidator(WarehouseRepository warehouseRepository) {
-        this.warehouseRepository = warehouseRepository;
-    }
 
     public Warehouse requireActive(UUID warehouseId, String field) {
         Warehouse warehouse = warehouseRepository.findById(warehouseId)

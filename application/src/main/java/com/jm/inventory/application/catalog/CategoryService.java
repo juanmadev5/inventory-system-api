@@ -11,20 +11,17 @@ import com.jm.inventory.domain.catalog.CategoryRepository;
 import com.jm.inventory.domain.catalog.UnknownParentCategoryException;
 import com.jm.inventory.domain.common.PagedResult;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final AuditLogService auditLogService;
-
-    public CategoryService(CategoryRepository categoryRepository, AuditLogService auditLogService) {
-        this.categoryRepository = categoryRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public Category create(String name, UUID parentCategoryId) {
         if (categoryRepository.existsByName(name)) {

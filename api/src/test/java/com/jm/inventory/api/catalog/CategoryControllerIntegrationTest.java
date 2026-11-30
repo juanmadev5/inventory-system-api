@@ -133,7 +133,7 @@ class CategoryControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/categories").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(requestBody))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("parentCategoryId")));
     }

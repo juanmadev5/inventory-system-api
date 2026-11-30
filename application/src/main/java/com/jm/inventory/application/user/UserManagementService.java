@@ -10,27 +10,20 @@ import com.jm.inventory.domain.user.UserNotFoundException;
 import com.jm.inventory.domain.user.UserRepository;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /** See docs/specs/11-user-management/requirements.md. */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class UserManagementService {
 
     private final UserRepository userRepository;
     private final PasswordHasher passwordHasher;
     private final TemporaryPasswordGenerator temporaryPasswordGenerator;
     private final AuditLogService auditLogService;
-
-    public UserManagementService(
-            UserRepository userRepository, PasswordHasher passwordHasher,
-            TemporaryPasswordGenerator temporaryPasswordGenerator, AuditLogService auditLogService) {
-        this.userRepository = userRepository;
-        this.passwordHasher = passwordHasher;
-        this.temporaryPasswordGenerator = temporaryPasswordGenerator;
-        this.auditLogService = auditLogService;
-    }
 
     public CreatedUser create(String email, Role role) {
         if (userRepository.existsByEmail(email)) {

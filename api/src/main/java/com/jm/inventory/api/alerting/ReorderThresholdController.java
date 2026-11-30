@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -29,13 +30,10 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/reorder-thresholds")
 @Tag(name = "ReorderThresholds")
 @RequireStaff
+@RequiredArgsConstructor
 public class ReorderThresholdController {
 
     private final ReorderThresholdService reorderThresholdService;
-
-    public ReorderThresholdController(ReorderThresholdService reorderThresholdService) {
-        this.reorderThresholdService = reorderThresholdService;
-    }
 
     @GetMapping
     @Operation(summary = "List reorder thresholds.")

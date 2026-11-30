@@ -3,8 +3,7 @@ package com.jm.inventory.application.webhooks;
 import com.jm.inventory.domain.webhooks.WebhookOutboxEvent;
 import com.jm.inventory.domain.webhooks.WebhookSubscription;
 import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -18,10 +17,9 @@ import org.springframework.stereotype.Service;
  * runs, so a slow or unreachable receiver only ties up this feature's own HTTP client, never
  * a pooled JDBC connection.
  */
+@Slf4j
 @Service
 public class WebhookDispatchService {
-
-    private static final Logger LOG = LoggerFactory.getLogger(WebhookDispatchService.class);
 
     private final WebhookOutboxCoordinator webhookOutboxCoordinator;
     private final WebhookDeliveryClient webhookDeliveryClient;
@@ -59,7 +57,7 @@ public class WebhookDispatchService {
                 webhookDeliveryClient.deliver(subscription.getUrl(), subscription.getSecret(), event.getPayloadJson());
             } catch (WebhookDeliveryException deliveryFailure) {
                 lastError = deliveryFailure.getMessage();
-                LOG.warn("Webhook delivery failed for event {} (subscription {}): {}",
+                log.warn("Webhook delivery failed for event {} (subscription {}): {}",
                         event.getId(), subscription.getId(), deliveryFailure.getMessage());
             }
         }

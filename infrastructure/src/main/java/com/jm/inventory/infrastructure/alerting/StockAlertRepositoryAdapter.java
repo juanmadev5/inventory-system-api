@@ -6,19 +6,17 @@ import com.jm.inventory.domain.alerting.StockAlertRepository;
 import com.jm.inventory.domain.common.PagedResult;
 import com.jm.inventory.infrastructure.alerting.persistence.StockAlertProjection;
 import com.jm.inventory.infrastructure.alerting.persistence.StockAlertSpringDataRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class StockAlertRepositoryAdapter implements StockAlertRepository {
 
     private final StockAlertSpringDataRepository springDataRepository;
-
-    public StockAlertRepositoryAdapter(StockAlertSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public PagedResult<StockAlert> findAll(StockAlertFilter filter, int page, int pageSize) {

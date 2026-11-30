@@ -9,6 +9,7 @@ import com.jm.inventory.infrastructure.audit.persistence.AuditLogSpecifications;
 import com.jm.inventory.infrastructure.audit.persistence.AuditLogSpringDataRepository;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -21,13 +22,10 @@ import org.springframework.stereotype.Component;
  * {@code StockMovementRepositoryAdapter} - an audit entry is never loaded and mutated.
  */
 @Component
+@RequiredArgsConstructor
 public class AuditLogRepositoryAdapter implements AuditLogRepository {
 
     private final AuditLogSpringDataRepository springDataRepository;
-
-    public AuditLogRepositoryAdapter(AuditLogSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public AuditLogEntry save(AuditLogEntry entry) {

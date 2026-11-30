@@ -10,6 +10,7 @@ import com.jm.inventory.infrastructure.catalog.persistence.CategorySpringDataRep
 import com.jm.inventory.infrastructure.platform.cache.CacheNames;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
@@ -20,13 +21,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class CategoryRepositoryAdapter implements CategoryRepository {
 
     private final CategorySpringDataRepository springDataRepository;
-
-    public CategoryRepositoryAdapter(CategorySpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     @CacheEvict(cacheNames = CacheNames.CATEGORIES_BY_ID, key = "#category.id")

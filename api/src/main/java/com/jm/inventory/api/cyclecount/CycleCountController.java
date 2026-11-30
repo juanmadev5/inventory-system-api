@@ -15,6 +15,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,13 +35,10 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/cycle-counts")
 @Tag(name = "CycleCounts")
 @RequireStaff
+@RequiredArgsConstructor
 public class CycleCountController {
 
     private final CycleCountService cycleCountService;
-
-    public CycleCountController(CycleCountService cycleCountService) {
-        this.cycleCountService = cycleCountService;
-    }
 
     @GetMapping
     @Operation(summary = "List cycle count sessions.")

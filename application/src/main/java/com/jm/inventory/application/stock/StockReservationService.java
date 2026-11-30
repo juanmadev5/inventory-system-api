@@ -4,6 +4,7 @@ import com.jm.inventory.domain.stock.InsufficientStockException;
 import com.jm.inventory.domain.stock.StockLevel;
 import com.jm.inventory.domain.stock.StockLevelRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,13 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class StockReservationService {
 
     private final StockLevelRepository stockLevelRepository;
-
-    public StockReservationService(StockLevelRepository stockLevelRepository) {
-        this.stockLevelRepository = stockLevelRepository;
-    }
 
     public void reserve(UUID productId, UUID warehouseId, int quantity) {
         StockLevel lockedLevel = stockLevelRepository.lockOrCreateForUpdate(productId, warehouseId);

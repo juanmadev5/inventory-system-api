@@ -9,6 +9,7 @@ import com.jm.inventory.infrastructure.supplier.persistence.SupplierSpecificatio
 import com.jm.inventory.infrastructure.supplier.persistence.SupplierSpringDataRepository;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,13 +18,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class SupplierRepositoryAdapter implements SupplierRepository {
 
     private final SupplierSpringDataRepository springDataRepository;
-
-    public SupplierRepositoryAdapter(SupplierSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public Supplier save(Supplier supplier) {

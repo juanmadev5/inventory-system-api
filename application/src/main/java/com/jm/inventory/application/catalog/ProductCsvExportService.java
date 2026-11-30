@@ -11,6 +11,7 @@ import java.io.Writer;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVPrinter;
 import org.springframework.stereotype.Service;
@@ -22,15 +23,11 @@ import org.springframework.stereotype.Service;
  * docs/specs/12-catalog-bulk-import-export/requirements.md.
  */
 @Service
+@RequiredArgsConstructor
 public class ProductCsvExportService {
 
     private final ProductService productService;
     private final CategoryService categoryService;
-
-    public ProductCsvExportService(ProductService productService, CategoryService categoryService) {
-        this.productService = productService;
-        this.categoryService = categoryService;
-    }
 
     public void exportTo(Writer csvWriter, ProductFilter filter) {
         Map<UUID, String> categoryNamesById = new HashMap<>();

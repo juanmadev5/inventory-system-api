@@ -17,6 +17,7 @@ import jakarta.validation.Valid;
 import java.net.URI;
 import java.time.Instant;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
@@ -34,13 +35,10 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/stock-movements")
 @Tag(name = "StockMovements")
 @RequireStaff
+@RequiredArgsConstructor
 public class StockMovementController {
 
     private final StockMovementRecordingService stockMovementRecordingService;
-
-    public StockMovementController(StockMovementRecordingService stockMovementRecordingService) {
-        this.stockMovementRecordingService = stockMovementRecordingService;
-    }
 
     @GetMapping
     @Operation(summary = "List stock movements.")

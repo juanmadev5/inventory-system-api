@@ -13,6 +13,7 @@ import com.jm.inventory.infrastructure.purchasing.persistence.PurchaseOrderSprin
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -26,17 +27,11 @@ import org.springframework.stereotype.Component;
  * discipline every other feature in this project follows.
  */
 @Component
+@RequiredArgsConstructor
 public class PurchaseOrderRepositoryAdapter implements PurchaseOrderRepository {
 
     private final PurchaseOrderSpringDataRepository springDataRepository;
     private final PurchaseOrderLineSpringDataRepository lineSpringDataRepository;
-
-    public PurchaseOrderRepositoryAdapter(
-            PurchaseOrderSpringDataRepository springDataRepository,
-            PurchaseOrderLineSpringDataRepository lineSpringDataRepository) {
-        this.springDataRepository = springDataRepository;
-        this.lineSpringDataRepository = lineSpringDataRepository;
-    }
 
     @Override
     public PurchaseOrder save(PurchaseOrder purchaseOrder) {

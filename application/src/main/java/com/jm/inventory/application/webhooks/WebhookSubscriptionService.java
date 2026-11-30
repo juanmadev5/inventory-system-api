@@ -10,21 +10,17 @@ import com.jm.inventory.domain.webhooks.WebhookSubscriptionNotFoundException;
 import com.jm.inventory.domain.webhooks.WebhookSubscriptionRepository;
 import java.util.Set;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class WebhookSubscriptionService {
 
     private final WebhookSubscriptionRepository webhookSubscriptionRepository;
     private final AuditLogService auditLogService;
-
-    public WebhookSubscriptionService(
-            WebhookSubscriptionRepository webhookSubscriptionRepository, AuditLogService auditLogService) {
-        this.webhookSubscriptionRepository = webhookSubscriptionRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public WebhookSubscription create(String url, Set<WebhookEventType> eventTypes) {
         WebhookSubscription created = webhookSubscriptionRepository.save(new WebhookSubscription(
