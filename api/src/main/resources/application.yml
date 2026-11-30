@@ -7,8 +7,8 @@ spring:
 
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:inventory}
-    username: ${POSTGRES_USER:inventory}
-    password: ${POSTGRES_PASSWORD:changeme}
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASSWORD:admin}
 
   jpa:
     open-in-view: false
