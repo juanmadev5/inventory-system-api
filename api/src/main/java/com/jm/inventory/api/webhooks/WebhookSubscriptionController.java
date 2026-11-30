@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -31,13 +32,10 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/webhooks/subscriptions")
 @Tag(name = "Webhooks")
 @RequireAdmin
+@RequiredArgsConstructor
 public class WebhookSubscriptionController {
 
     private final WebhookSubscriptionService webhookSubscriptionService;
-
-    public WebhookSubscriptionController(WebhookSubscriptionService webhookSubscriptionService) {
-        this.webhookSubscriptionService = webhookSubscriptionService;
-    }
 
     @GetMapping
     @Operation(summary = "List webhook subscriptions.")

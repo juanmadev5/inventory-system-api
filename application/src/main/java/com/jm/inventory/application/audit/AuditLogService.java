@@ -11,6 +11,7 @@ import com.jm.inventory.domain.common.PagedResult;
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
@@ -24,17 +25,12 @@ import tools.jackson.databind.ObjectMapper;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class AuditLogService {
 
     private final AuditLogRepository auditLogRepository;
     private final CurrentActor currentActor;
     private final ObjectMapper objectMapper;
-
-    public AuditLogService(AuditLogRepository auditLogRepository, CurrentActor currentActor, ObjectMapper objectMapper) {
-        this.auditLogRepository = auditLogRepository;
-        this.currentActor = currentActor;
-        this.objectMapper = objectMapper;
-    }
 
     public void recordCreated(AuditEntityType entityType, UUID entityId, Object newEntity) {
         record(entityType, entityId, AuditAction.CREATED, null, newEntity);

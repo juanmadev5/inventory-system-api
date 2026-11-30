@@ -1,7 +1,7 @@
 package com.jm.inventory.infrastructure.platform;
 
 import java.time.Duration;
-
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -20,13 +20,10 @@ import org.springframework.stereotype.Component;
  */
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class RedisRateLimiter {
 
     private final StringRedisTemplate redisTemplate;
-
-    public RedisRateLimiter(StringRedisTemplate redisTemplate) {
-        this.redisTemplate = redisTemplate;
-    }
 
     public boolean tryAcquire(String key, int maxRequests, Duration window) {
         try {

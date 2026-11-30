@@ -4,6 +4,7 @@ import com.jm.inventory.application.user.AccessTokenIssuer.IssuedAccessToken;
 import com.jm.inventory.domain.user.InvalidCredentialsException;
 import com.jm.inventory.domain.user.User;
 import com.jm.inventory.domain.user.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,18 +15,12 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class AuthenticationService {
 
     private final UserRepository userRepository;
     private final PasswordHasher passwordHasher;
     private final AccessTokenIssuer accessTokenIssuer;
-
-    public AuthenticationService(
-            UserRepository userRepository, PasswordHasher passwordHasher, AccessTokenIssuer accessTokenIssuer) {
-        this.userRepository = userRepository;
-        this.passwordHasher = passwordHasher;
-        this.accessTokenIssuer = accessTokenIssuer;
-    }
 
     public IssuedAccessToken login(String email, String rawPassword) {
         User user = userRepository.findByEmail(email).orElseThrow(InvalidCredentialsException::new);

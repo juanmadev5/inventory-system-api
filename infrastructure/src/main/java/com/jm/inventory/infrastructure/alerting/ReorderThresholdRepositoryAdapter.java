@@ -9,6 +9,7 @@ import com.jm.inventory.infrastructure.alerting.persistence.ReorderThresholdSpec
 import com.jm.inventory.infrastructure.alerting.persistence.ReorderThresholdSpringDataRepository;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -16,13 +17,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class ReorderThresholdRepositoryAdapter implements ReorderThresholdRepository {
 
     private final ReorderThresholdSpringDataRepository springDataRepository;
-
-    public ReorderThresholdRepositoryAdapter(ReorderThresholdSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public ReorderThreshold save(ReorderThreshold reorderThreshold) {

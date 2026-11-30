@@ -10,20 +10,17 @@ import com.jm.inventory.domain.customer.CustomerNameAlreadyExistsException;
 import com.jm.inventory.domain.customer.CustomerNotFoundException;
 import com.jm.inventory.domain.customer.CustomerRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class CustomerService {
 
     private final CustomerRepository customerRepository;
     private final AuditLogService auditLogService;
-
-    public CustomerService(CustomerRepository customerRepository, AuditLogService auditLogService) {
-        this.customerRepository = customerRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public Customer create(String name, String email, String phone) {
         if (customerRepository.existsByName(name)) {

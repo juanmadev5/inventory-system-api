@@ -9,6 +9,7 @@ import com.jm.inventory.infrastructure.customer.persistence.CustomerSpecificatio
 import com.jm.inventory.infrastructure.customer.persistence.CustomerSpringDataRepository;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,13 +18,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class CustomerRepositoryAdapter implements CustomerRepository {
 
     private final CustomerSpringDataRepository springDataRepository;
-
-    public CustomerRepositoryAdapter(CustomerSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public Customer save(Customer customer) {

@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -33,13 +34,10 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/users")
 @Tag(name = "Users")
 @RequireAdmin
+@RequiredArgsConstructor
 public class UserController {
 
     private final UserManagementService userManagementService;
-
-    public UserController(UserManagementService userManagementService) {
-        this.userManagementService = userManagementService;
-    }
 
     @GetMapping
     @Operation(summary = "List every user.")

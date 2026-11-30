@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.Duration;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.stereotype.Component;
@@ -23,6 +24,7 @@ import tools.jackson.databind.ObjectMapper;
  * brute-forcing a password, not a single legitimate client's own traffic.
  */
 @Component
+@RequiredArgsConstructor
 public class LoginRateLimitFilter extends OncePerRequestFilter {
 
     private static final String LOGIN_PATH = "/api/v1/auth/login";
@@ -30,13 +32,6 @@ public class LoginRateLimitFilter extends OncePerRequestFilter {
     private final RedisRateLimiter redisRateLimiter;
     private final RateLimitProperties rateLimitProperties;
     private final ObjectMapper objectMapper;
-
-    public LoginRateLimitFilter(
-            RedisRateLimiter redisRateLimiter, RateLimitProperties rateLimitProperties, ObjectMapper objectMapper) {
-        this.redisRateLimiter = redisRateLimiter;
-        this.rateLimitProperties = rateLimitProperties;
-        this.objectMapper = objectMapper;
-    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,

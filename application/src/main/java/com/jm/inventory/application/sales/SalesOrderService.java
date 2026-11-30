@@ -31,6 +31,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +44,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class SalesOrderService {
 
     private final SalesOrderRepository salesOrderRepository;
@@ -53,25 +55,6 @@ public class SalesOrderService {
     private final StockReservationService stockReservationService;
     private final AuditLogService auditLogService;
     private final WebhookEventPublisher webhookEventPublisher;
-
-    public SalesOrderService(
-            SalesOrderRepository salesOrderRepository,
-            CustomerRepository customerRepository,
-            ProductRepository productRepository,
-            ActiveWarehouseValidator activeWarehouseValidator,
-            StockMovementRecordingService stockMovementRecordingService,
-            StockReservationService stockReservationService,
-            AuditLogService auditLogService,
-            WebhookEventPublisher webhookEventPublisher) {
-        this.salesOrderRepository = salesOrderRepository;
-        this.customerRepository = customerRepository;
-        this.productRepository = productRepository;
-        this.activeWarehouseValidator = activeWarehouseValidator;
-        this.stockMovementRecordingService = stockMovementRecordingService;
-        this.stockReservationService = stockReservationService;
-        this.auditLogService = auditLogService;
-        this.webhookEventPublisher = webhookEventPublisher;
-    }
 
     public SalesOrder create(
             UUID customerId, UUID warehouseId, LocalDate expectedShipDate,

@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.time.Duration;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.core.Authentication;
@@ -27,18 +28,12 @@ import tools.jackson.databind.ObjectMapper;
  * which {@code AuthorizationFilter} rejects later in the chain regardless).
  */
 @Component
+@RequiredArgsConstructor
 public class ApiRateLimitFilter extends OncePerRequestFilter {
 
     private final RedisRateLimiter redisRateLimiter;
     private final RateLimitProperties rateLimitProperties;
     private final ObjectMapper objectMapper;
-
-    public ApiRateLimitFilter(
-            RedisRateLimiter redisRateLimiter, RateLimitProperties rateLimitProperties, ObjectMapper objectMapper) {
-        this.redisRateLimiter = redisRateLimiter;
-        this.rateLimitProperties = rateLimitProperties;
-        this.objectMapper = objectMapper;
-    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,

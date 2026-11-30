@@ -10,20 +10,17 @@ import com.jm.inventory.domain.warehouse.WarehouseNameAlreadyExistsException;
 import com.jm.inventory.domain.warehouse.WarehouseNotFoundException;
 import com.jm.inventory.domain.warehouse.WarehouseRepository;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class WarehouseService {
 
     private final WarehouseRepository warehouseRepository;
     private final AuditLogService auditLogService;
-
-    public WarehouseService(WarehouseRepository warehouseRepository, AuditLogService auditLogService) {
-        this.warehouseRepository = warehouseRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public Warehouse create(String name, String address) {
         if (warehouseRepository.existsByName(name)) {

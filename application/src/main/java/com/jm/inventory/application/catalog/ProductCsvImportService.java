@@ -12,6 +12,7 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import lombok.RequiredArgsConstructor;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -25,13 +26,10 @@ import org.springframework.stereotype.Service;
  * {@code @Transactional} boundary. See docs/specs/12-catalog-bulk-import-export/requirements.md.
  */
 @Service
+@RequiredArgsConstructor
 public class ProductCsvImportService {
 
     private final ProductImportRowService productImportRowService;
-
-    public ProductCsvImportService(ProductImportRowService productImportRowService) {
-        this.productImportRowService = productImportRowService;
-    }
 
     public ProductImportResult importFrom(Reader csvReader) {
         List<CSVRecord> dataRows = parse(csvReader);

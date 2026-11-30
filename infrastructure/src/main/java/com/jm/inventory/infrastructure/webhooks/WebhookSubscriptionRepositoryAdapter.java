@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,13 +18,10 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class WebhookSubscriptionRepositoryAdapter implements WebhookSubscriptionRepository {
 
     private final WebhookSubscriptionSpringDataRepository springDataRepository;
-
-    public WebhookSubscriptionRepositoryAdapter(WebhookSubscriptionSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public WebhookSubscription save(WebhookSubscription subscription) {

@@ -7,18 +7,16 @@ import com.jm.inventory.infrastructure.webhooks.persistence.WebhookOutboxEventJp
 import com.jm.inventory.infrastructure.webhooks.persistence.WebhookOutboxEventSpringDataRepository;
 import java.time.Instant;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class WebhookOutboxRepositoryAdapter implements WebhookOutboxRepository {
 
     private final WebhookOutboxEventSpringDataRepository springDataRepository;
-
-    public WebhookOutboxRepositoryAdapter(WebhookOutboxEventSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public WebhookOutboxEvent save(WebhookOutboxEvent event) {

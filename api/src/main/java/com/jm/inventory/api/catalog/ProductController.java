@@ -23,6 +23,7 @@ import java.io.UncheckedIOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -41,6 +42,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequestMapping("/api/v1/products")
 @Tag(name = "Products")
 @RequireStaff
+@RequiredArgsConstructor
 public class ProductController {
 
     private static final String ACTIVE_ANY = "any";
@@ -49,14 +51,6 @@ public class ProductController {
     private final ProductService productService;
     private final ProductCsvImportService productCsvImportService;
     private final ProductCsvExportService productCsvExportService;
-
-    public ProductController(
-            ProductService productService, ProductCsvImportService productCsvImportService,
-            ProductCsvExportService productCsvExportService) {
-        this.productService = productService;
-        this.productCsvImportService = productCsvImportService;
-        this.productCsvExportService = productCsvExportService;
-    }
 
     @GetMapping
     @Operation(summary = "List products. Defaults to active-only; pass active=any to include inactive products.")

@@ -3,6 +3,7 @@ package com.jm.inventory.application.catalog;
 import com.jm.inventory.domain.catalog.Category;
 import com.jm.inventory.domain.catalog.CategoryRepository;
 import com.jm.inventory.domain.catalog.UnitOfMeasure;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,15 +16,11 @@ import org.springframework.transaction.annotation.Transactional;
  * injected collaborator, not a private method on the importer itself.
  */
 @Service
+@RequiredArgsConstructor
 public class ProductImportRowService {
 
     private final ProductService productService;
     private final CategoryRepository categoryRepository;
-
-    public ProductImportRowService(ProductService productService, CategoryRepository categoryRepository) {
-        this.productService = productService;
-        this.categoryRepository = categoryRepository;
-    }
 
     @Transactional
     public void importRow(String sku, String name, String description, String categoryName, UnitOfMeasure unitOfMeasure) {

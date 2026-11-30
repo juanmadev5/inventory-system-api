@@ -3,7 +3,8 @@ package com.jm.inventory.infrastructure.platform.cache;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
-
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.Cache;
 import org.springframework.dao.DataAccessException;
@@ -17,13 +18,10 @@ import org.springframework.data.redis.serializer.SerializationException;
  * exception would turn an already-committed write into a {@code 500}.
  */
 @Slf4j
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 class FailOpenCache implements Cache {
 
     private final Cache target;
-
-    FailOpenCache(Cache target) {
-        this.target = target;
-    }
 
     @Override
     public String getName() {

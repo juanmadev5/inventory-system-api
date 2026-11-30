@@ -10,6 +10,7 @@ import com.jm.inventory.infrastructure.warehouse.persistence.WarehouseSpecificat
 import com.jm.inventory.infrastructure.warehouse.persistence.WarehouseSpringDataRepository;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
@@ -20,13 +21,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class WarehouseRepositoryAdapter implements WarehouseRepository {
 
     private final WarehouseSpringDataRepository springDataRepository;
-
-    public WarehouseRepositoryAdapter(WarehouseSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     @CacheEvict(cacheNames = CacheNames.WAREHOUSES_BY_ID, key = "#warehouse.id")

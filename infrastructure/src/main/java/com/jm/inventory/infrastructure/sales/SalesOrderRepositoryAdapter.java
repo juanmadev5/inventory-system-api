@@ -13,6 +13,7 @@ import com.jm.inventory.infrastructure.sales.persistence.SalesOrderSpringDataRep
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -24,17 +25,11 @@ import org.springframework.stereotype.Component;
  * tables, same discipline as {@code PurchaseOrderRepositoryAdapter}.
  */
 @Component
+@RequiredArgsConstructor
 public class SalesOrderRepositoryAdapter implements SalesOrderRepository {
 
     private final SalesOrderSpringDataRepository springDataRepository;
     private final SalesOrderLineSpringDataRepository lineSpringDataRepository;
-
-    public SalesOrderRepositoryAdapter(
-            SalesOrderSpringDataRepository springDataRepository,
-            SalesOrderLineSpringDataRepository lineSpringDataRepository) {
-        this.springDataRepository = springDataRepository;
-        this.lineSpringDataRepository = lineSpringDataRepository;
-    }
 
     @Override
     public SalesOrder save(SalesOrder salesOrder) {

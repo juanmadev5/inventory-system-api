@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,23 +32,13 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class ReportingService {
 
     private final StockLevelRepository stockLevelRepository;
     private final ProductRepository productRepository;
     private final StockMovementRepository stockMovementRepository;
     private final PurchaseOrderLineCostRepository purchaseOrderLineCostRepository;
-
-    public ReportingService(
-            StockLevelRepository stockLevelRepository,
-            ProductRepository productRepository,
-            StockMovementRepository stockMovementRepository,
-            PurchaseOrderLineCostRepository purchaseOrderLineCostRepository) {
-        this.stockLevelRepository = stockLevelRepository;
-        this.productRepository = productRepository;
-        this.stockMovementRepository = stockMovementRepository;
-        this.purchaseOrderLineCostRepository = purchaseOrderLineCostRepository;
-    }
 
     public InventoryValuationResult inventoryValuation(UUID warehouseId, Integer page, Integer pageSize) {
         PagedResult<StockLevel> stockLevels = stockLevelRepository.findAll(

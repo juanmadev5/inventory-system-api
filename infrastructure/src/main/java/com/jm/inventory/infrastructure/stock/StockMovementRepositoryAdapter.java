@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -24,13 +25,10 @@ import org.springframework.stereotype.Component;
  * the ledger has no update path at all.
  */
 @Component
+@RequiredArgsConstructor
 public class StockMovementRepositoryAdapter implements StockMovementRepository {
 
     private final StockMovementSpringDataRepository springDataRepository;
-
-    public StockMovementRepositoryAdapter(StockMovementSpringDataRepository springDataRepository) {
-        this.springDataRepository = springDataRepository;
-    }
 
     @Override
     public StockMovement save(StockMovement movement) {

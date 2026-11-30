@@ -13,23 +13,18 @@ import com.jm.inventory.domain.catalog.UnitOfMeasure;
 import com.jm.inventory.domain.catalog.UnknownCategoryReferenceException;
 import com.jm.inventory.domain.common.PagedResult;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class ProductService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final AuditLogService auditLogService;
-
-    public ProductService(
-            ProductRepository productRepository, CategoryRepository categoryRepository, AuditLogService auditLogService) {
-        this.productRepository = productRepository;
-        this.categoryRepository = categoryRepository;
-        this.auditLogService = auditLogService;
-    }
 
     public Product create(String sku, String name, String description, UUID categoryId, UnitOfMeasure unitOfMeasure) {
         if (productRepository.existsBySku(sku)) {

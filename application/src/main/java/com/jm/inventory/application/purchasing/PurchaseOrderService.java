@@ -30,6 +30,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,6 +42,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class PurchaseOrderService {
 
     private final PurchaseOrderRepository purchaseOrderRepository;
@@ -50,23 +52,6 @@ public class PurchaseOrderService {
     private final StockMovementRecordingService stockMovementRecordingService;
     private final AuditLogService auditLogService;
     private final WebhookEventPublisher webhookEventPublisher;
-
-    public PurchaseOrderService(
-            PurchaseOrderRepository purchaseOrderRepository,
-            SupplierRepository supplierRepository,
-            ProductRepository productRepository,
-            ActiveWarehouseValidator activeWarehouseValidator,
-            StockMovementRecordingService stockMovementRecordingService,
-            AuditLogService auditLogService,
-            WebhookEventPublisher webhookEventPublisher) {
-        this.purchaseOrderRepository = purchaseOrderRepository;
-        this.supplierRepository = supplierRepository;
-        this.productRepository = productRepository;
-        this.activeWarehouseValidator = activeWarehouseValidator;
-        this.stockMovementRecordingService = stockMovementRecordingService;
-        this.auditLogService = auditLogService;
-        this.webhookEventPublisher = webhookEventPublisher;
-    }
 
     public PurchaseOrder create(
             UUID supplierId, UUID warehouseId, LocalDate expectedDeliveryDate,
