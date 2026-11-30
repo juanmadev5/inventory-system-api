@@ -69,6 +69,11 @@ occupancy) depend on someone else's server.
   secret means deleting the subscription (not built either - update `enabled: false` is the
   only lifecycle operation) and creating a new one; delivery history is visible only as this
   application's own logs (see "Out of scope").
+- **Every write produces the audit entries per
+  [07-audit-trail](../07-audit-trail/requirements.md)** (`entityType = WEBHOOK_SUBSCRIPTION`,
+  `entityId` = the subscription's id) - same convention as every other mutable resource since
+  `06`/`07`. The `secret` is **never** included in an audit snapshot, identical in spirit to
+  `passwordHash` in [11-user-management](../11-user-management/requirements.md).
 
 ## Event payload shape
 
@@ -115,6 +120,9 @@ Every delivery's JSON body:
    underlying business event - verified by the business endpoint's response time being
    unaffected by an unreachable/slow webhook URL.
 10. A caller below `ADMIN` gets `403` on every `/api/v1/webhooks/subscriptions` endpoint.
+11. Creating or updating a subscription produces exactly one `AuditLogEntry`
+    (`entityType = WEBHOOK_SUBSCRIPTION`), and neither its `oldValue` nor `newValue` snapshot
+    ever contains the `secret`.
 
 ## Out of scope for this feature
 
