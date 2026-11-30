@@ -100,7 +100,7 @@ class ProductControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/products").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(requestBody))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("categoryId")));
     }
@@ -224,7 +224,7 @@ class ProductControllerIntegrationTest {
                 new MockMultipartFile("file", "products.csv", "text/csv", csv.toString().getBytes(StandardCharsets.UTF_8));
 
         mockMvc.perform(multipart("/api/v1/products/import").file(file).with(authenticatedAsManager))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")));
 
         mockMvc.perform(get("/api/v1/products?active=any").with(authenticatedAsManager))

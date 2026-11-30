@@ -112,7 +112,7 @@ class PurchaseOrderControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/purchase-orders").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(purchaseOrderJson(UUID.randomUUID().toString(), warehouseId, productId, 10, "5.00")))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("supplierId")));
     }
@@ -125,7 +125,7 @@ class PurchaseOrderControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/purchase-orders").with(authenticatedAsManager)
                 .contentType("application/json")
                 .content(purchaseOrderJson(supplierId, warehouseId, UUID.randomUUID().toString(), 10, "5.00")))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[0].field", is("productId")));
     }

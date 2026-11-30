@@ -157,7 +157,7 @@ class ErrorResponsesIntegrationTest {
         mockMvc.perform(post("/api/v1/categories").with(authenticatedAsManager)
                         .contentType("application/json")
                         .content("{\"name\":\"Child\",\"parentCategoryId\":\"" + UUID.randomUUID() + "\"}"))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code", is("VALIDATION_FAILED")))
                 .andExpect(jsonPath("$.errors[*].field", hasItem("parentCategoryId")));
     }
