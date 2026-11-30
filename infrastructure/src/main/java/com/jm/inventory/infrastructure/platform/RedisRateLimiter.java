@@ -1,8 +1,8 @@
 package com.jm.inventory.infrastructure.platform;
 
 import java.time.Duration;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
@@ -18,10 +18,9 @@ import org.springframework.stereotype.Component;
  * in {@code application.yml} for the short timeout that keeps this failure fast rather than
  * a multi-second hang per request.
  */
+@Slf4j
 @Component
 public class RedisRateLimiter {
-
-    private static final Logger LOG = LoggerFactory.getLogger(RedisRateLimiter.class);
 
     private final StringRedisTemplate redisTemplate;
 
@@ -37,7 +36,7 @@ public class RedisRateLimiter {
             }
             return countInWindow == null || countInWindow <= maxRequests;
         } catch (DataAccessException redisUnavailable) {
-            LOG.warn("Rate limiter could not reach Redis for key '{}' - failing open", key, redisUnavailable);
+            log.warn("Rate limiter could not reach Redis for key '{}' - failing open", key, redisUnavailable);
             return true;
         }
     }
