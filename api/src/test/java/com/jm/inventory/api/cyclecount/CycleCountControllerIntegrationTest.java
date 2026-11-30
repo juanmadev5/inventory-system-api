@@ -303,6 +303,7 @@ class CycleCountControllerIntegrationTest {
 
     private String idFromLocation(MvcResult result) {
         String location = result.getResponse().getHeader("Location");
+        assert location != null;
         return location.substring(location.lastIndexOf('/') + 1);
     }
 
