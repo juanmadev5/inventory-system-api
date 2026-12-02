@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jm.inventory.api.support.TruncateBusinessTablesExtension;
+import com.jm.inventory.api.user.AuthPaths;
 import com.jm.inventory.domain.user.Role;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -149,6 +150,13 @@ class ErrorResponsesIntegrationTest {
         mockMvc.perform(get("/api/v1/categories").header(HttpHeaders.AUTHORIZATION, "Bearer not.a.jwt"))
                 .andExpect(status().isUnauthorized())
                 .andExpect(header().string(HttpHeaders.WWW_AUTHENTICATE, containsString("invalid_token")))
+                .andExpect(jsonPath("$.code", is("UNAUTHENTICATED")));
+    }
+
+    @Test
+    void given_noRefreshTokenCookie_when_refreshing_then_unauthorizedWithProblemDetail() throws Exception {
+        mockMvc.perform(post(AuthPaths.REFRESH))
+                .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code", is("UNAUTHENTICATED")));
     }
 

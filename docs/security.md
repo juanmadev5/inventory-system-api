@@ -21,6 +21,14 @@
   rejected inside the security filter chain with `401`, `WWW-Authenticate: Bearer`, and the
   same `ProblemDetail` body as every other error, code `UNAUTHENTICATED`
   (`ProblemDetailAuthenticationEntryPoint`).
+- **Sessions**: the access token lives 15 minutes. Login also opens a session
+  (`auth_sessions`, only the refresh token's SHA-256 hash stored) and sets an `HttpOnly`,
+  `SameSite=Strict` refresh token cookie scoped to `/api/v1/auth`. `POST /api/v1/auth/refresh`
+  rotates that token and issues a new access token carrying the user's current role;
+  `POST /api/v1/auth/logout` deletes the session and clears the cookie. A session never
+  outlives 7 days from login, and deactivating a user deletes all of their sessions. Both
+  endpoints are public (cookie-authenticated) - see
+  [16-session-refresh](specs/16-session-refresh/requirements.md).
 - **`RoleJwtAuthenticationConverter`** maps the `role` claim to a `ROLE_*`
   `GrantedAuthority`; `@RequireStaff`/`@RequireManager`/`@RequireAdmin`
   (`@PreAuthorize`-backed composed annotations) declare the minimum role per controller

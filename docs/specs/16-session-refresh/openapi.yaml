@@ -1,0 +1,104 @@
+openapi: 3.1.0
+info:
+  title: Inventory API - Session refresh
+  version: v1
+  description: >
+    Contract-first spec for docs/specs/16-session-refresh/requirements.md.
+    Implemented. Every endpoint here is public - refresh and logout authenticate with the
+    refresh token cookie, never a bearer token.
+paths:
+  /api/v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Exchange an email/password for an access token and open a session.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Login succeeded.
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/RefreshTokenCookie' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccessTokenResponse' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+
+  /api/v1/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Rotate the refresh token and issue a new access token.
+      security:
+        - refresh-token-cookie: []
+      responses:
+        '200':
+          description: Session refreshed.
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/RefreshTokenCookie' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccessTokenResponse' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+
+  /api/v1/auth/logout:
+    post:
+      tags: [Auth]
+      summary: End the session and clear the refresh token cookie.
+      security:
+        - refresh-token-cookie: []
+      responses:
+        '204':
+          description: Session ended (or there was none). The cookie is cleared.
+          headers:
+            Set-Cookie:
+              description: The refresh token cookie with `Max-Age=0`.
+              schema: { type: string }
+
+components:
+  securitySchemes:
+    refresh-token-cookie:
+      type: apiKey
+      in: cookie
+      name: inventory_refresh_token
+
+  headers:
+    RefreshTokenCookie:
+      description: >
+        `inventory_refresh_token=<opaque token>; Path=/api/v1/auth; Max-Age=<remaining
+        session seconds>; HttpOnly; Secure; SameSite=Strict`
+      schema: { type: string }
+
+  responses:
+    Unauthenticated:
+      description: UNAUTHENTICATED - bad credentials, or a missing, unknown or expired refresh token.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetail' }
+
+  schemas:
+    ProblemDetail:
+      type: object
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        code: { type: string }
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+
+    AccessTokenResponse:
+      type: object
+      required: [accessToken, tokenType, expiresInSeconds]
+      properties:
+        accessToken: { type: string }
+        tokenType: { type: string, enum: [Bearer] }
+        expiresInSeconds: { type: integer, example: 900 }

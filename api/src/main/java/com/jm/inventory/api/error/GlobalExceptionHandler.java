@@ -6,6 +6,7 @@ import com.jm.inventory.domain.common.ConflictException;
 import com.jm.inventory.domain.common.InvalidReferenceException;
 import com.jm.inventory.domain.common.NotFoundException;
 import com.jm.inventory.domain.user.InvalidCredentialsException;
+import com.jm.inventory.domain.user.InvalidRefreshTokenException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -48,9 +49,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpStatus.CONTENT_TOO_LARGE, ErrorCode.CONTENT_TOO_LARGE,
             HttpStatus.UNSUPPORTED_MEDIA_TYPE, ErrorCode.UNSUPPORTED_MEDIA_TYPE);
 
-    @ExceptionHandler(InvalidCredentialsException.class)
-    public ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
-        log.warn("Login failed: {}", ex.getMessage());
+    @ExceptionHandler({InvalidCredentialsException.class, InvalidRefreshTokenException.class})
+    public ProblemDetail handleAuthenticationFailure(RuntimeException ex) {
+        log.warn("Authentication failed: {}", ex.getMessage());
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
         problem.setProperty(CODE_PROPERTY, ErrorCode.UNAUTHENTICATED.name());
         return problem;
