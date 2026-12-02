@@ -1,5 +1,6 @@
 package com.jm.inventory.api.security;
 
+import com.jm.inventory.api.logging.CorrelationIdFilter;
 import com.jm.inventory.api.user.AuthPaths;
 import com.jm.inventory.infrastructure.platform.CorsProperties;
 import jakarta.servlet.Filter;
@@ -86,15 +87,19 @@ public class SecurityConfig {
      * entirely on {@code app.cors.allowed-origins} (empty by default - see
      * {@link CorsProperties}). {@code allowCredentials(true)} is safe here specifically
      * because origins are always an explicit list, never the {@code "*"} wildcard Spring
-     * Security forbids combining with credentials.
+     * Security forbids combining with credentials. {@code X-Correlation-Id} is both an allowed
+     * request header and an exposed response header: a browser client echoes the last id it
+     * received (see {@link CorrelationIdFilter}), so without it every such request would fail
+     * its preflight.
      */
     @Bean
     CorsConfigurationSource corsConfigurationSource(CorsProperties corsProperties) {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(corsProperties.allowedOrigins());
         configuration.setAllowedMethods(List.of("GET", "POST", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-        configuration.setExposedHeaders(List.of("Location", "X-Correlation-Id"));
+        configuration.setAllowedHeaders(
+                List.of("Authorization", "Content-Type", CorrelationIdFilter.CORRELATION_ID_HEADER));
+        configuration.setExposedHeaders(List.of("Location", CorrelationIdFilter.CORRELATION_ID_HEADER));
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
