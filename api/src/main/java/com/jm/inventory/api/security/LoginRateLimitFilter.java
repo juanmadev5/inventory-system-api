@@ -1,5 +1,6 @@
 package com.jm.inventory.api.security;
 
+import com.jm.inventory.api.user.AuthPaths;
 import com.jm.inventory.application.common.ErrorCode;
 import com.jm.inventory.infrastructure.platform.RateLimitKeys;
 import com.jm.inventory.infrastructure.platform.RateLimitProperties;
@@ -27,8 +28,6 @@ import tools.jackson.databind.ObjectMapper;
 @RequiredArgsConstructor
 public class LoginRateLimitFilter extends OncePerRequestFilter {
 
-    private static final String LOGIN_PATH = "/api/v1/auth/login";
-
     private final RedisRateLimiter redisRateLimiter;
     private final RateLimitProperties rateLimitProperties;
     private final ObjectMapper objectMapper;
@@ -36,7 +35,7 @@ public class LoginRateLimitFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
-        if (!LOGIN_PATH.equals(request.getRequestURI())) {
+        if (!AuthPaths.LOGIN.equals(request.getRequestURI())) {
             filterChain.doFilter(request, response);
             return;
         }

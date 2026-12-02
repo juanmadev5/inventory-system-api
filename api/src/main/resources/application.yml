@@ -41,7 +41,15 @@ app:
       # default would accept each other's tokens.
       secret: ${JWT_SECRET:please-change-this-default-signing-secret-in-production}
       issuer: ${JWT_ISSUER:inventory-api}
-      expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+      # Short on purpose - a session outlives it through the refresh token, see
+      # docs/specs/16-session-refresh/requirements.md.
+      expiration-minutes: ${JWT_EXPIRATION_MINUTES:15}
+    session:
+      # Absolute: refreshing never extends a session past this, counted from login.
+      max-lifetime: ${SESSION_MAX_LIFETIME:7d}
+      cleanup-interval-ms: ${SESSION_CLEANUP_INTERVAL_MS:3600000}
+      cookie:
+        secure: ${SESSION_COOKIE_SECURE:true}
     bootstrap-admin:
       # If set and the users table is empty at startup, AdminBootstrapRunner creates this
       # one ADMIN - the only way to get a first user into this application. Blank by
