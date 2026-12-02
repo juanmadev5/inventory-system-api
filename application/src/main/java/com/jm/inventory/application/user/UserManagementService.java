@@ -3,6 +3,7 @@ package com.jm.inventory.application.user;
 import com.jm.inventory.application.audit.AuditLogService;
 import com.jm.inventory.domain.audit.AuditEntityType;
 import com.jm.inventory.domain.common.PagedResult;
+import com.jm.inventory.domain.user.AuthSessionRepository;
 import com.jm.inventory.domain.user.Role;
 import com.jm.inventory.domain.user.User;
 import com.jm.inventory.domain.user.UserEmailAlreadyExistsException;
@@ -21,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserManagementService {
 
     private final UserRepository userRepository;
+    private final AuthSessionRepository authSessionRepository;
     private final PasswordHasher passwordHasher;
     private final TemporaryPasswordGenerator temporaryPasswordGenerator;
     private final AuditLogService auditLogService;
@@ -56,7 +58,9 @@ public class UserManagementService {
         return updated;
     }
 
+    /** Also ends every open session - see docs/specs/16-session-refresh/requirements.md. */
     public User deactivate(UUID userId) {
+        authSessionRepository.deleteAllByUserId(userId);
         return setActive(userId, false);
     }
 

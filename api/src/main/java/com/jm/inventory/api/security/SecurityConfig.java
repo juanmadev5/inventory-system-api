@@ -1,5 +1,6 @@
 package com.jm.inventory.api.security;
 
+import com.jm.inventory.api.user.AuthPaths;
 import com.jm.inventory.infrastructure.platform.CorsProperties;
 import jakarta.servlet.Filter;
 import java.util.List;
@@ -25,9 +26,10 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 /**
  * One filter chain for the whole application - this backend is its own identity provider
  * (see {@link JwtAccessTokenIssuer}/{@link RoleJwtAuthenticationConverter}), so there is no
- * multi-issuer resolution to do, unlike a federated setup. {@code POST /api/v1/auth/login}
- * is the only public business endpoint; every other one requires a valid access token plus,
- * per endpoint, a minimum {@link com.jm.inventory.domain.user.Role} via the
+ * multi-issuer resolution to do, unlike a federated setup. Login, refresh and logout
+ * ({@link AuthPaths}) are the only public business endpoints - refresh and logout are
+ * authenticated by the refresh token cookie instead. Every other one requires a valid
+ * access token plus, per endpoint, a minimum {@link com.jm.inventory.domain.user.Role} via the
  * {@link RequireStaff}/{@link RequireManager}/{@link RequireAdmin} composed annotations.
  */
 @Configuration
@@ -36,8 +38,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     private static final String[] PUBLIC_PATHS = {
-            "/api/v1/auth/login", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/actuator/health",
-            "/actuator/health/liveness", "/actuator/health/readiness"
+            AuthPaths.LOGIN, AuthPaths.REFRESH, AuthPaths.LOGOUT, "/swagger-ui/**", "/swagger-ui.html",
+            "/v3/api-docs/**", "/actuator/health", "/actuator/health/liveness", "/actuator/health/readiness"
     };
 
     @Bean
