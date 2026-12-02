@@ -10,7 +10,9 @@ Inventory management API.
   [docs/specs/15-reference-data-caching/](docs/specs/15-reference-data-caching/requirements.md))
   and the rate limiters' counters.
 - **Auth**: this application is its own identity provider - self-issued/validated JWT, no
-  external auth server. See [docs/security.md](docs/security.md).
+  external auth server; short-lived access tokens plus a rotating refresh token cookie
+  (see [docs/specs/16-session-refresh/](docs/specs/16-session-refresh/requirements.md)).
+  See [docs/security.md](docs/security.md).
 
 See [AGENTS.md](AGENTS.md) and [docs/](docs/) for the full architecture and conventions.
 

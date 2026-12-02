@@ -80,6 +80,9 @@ Implemented so far:
 - [docs/specs/15-reference-data-caching/](docs/specs/15-reference-data-caching/requirements.md) -
   platform-level: Redis cache for product/warehouse/category `findById` only, evicted after
   commit, fails open. No HTTP contract change.
+- [docs/specs/16-session-refresh/](docs/specs/16-session-refresh/requirements.md) -
+  platform-level: 15-minute access tokens plus a rotating, `HttpOnly` refresh token cookie
+  (`auth_sessions` in Postgres), sessions capped at 7 days from login.
 
 The whole domain in [docs/specs/00-domain-overview.md](docs/specs/00-domain-overview.md) is
 implemented as of `10-reporting`, including the sales-orders/cycle-counts extensions `08`/`09`
